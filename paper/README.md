@@ -39,12 +39,12 @@ No API key is needed.
 ### In Colab, with Google Drive
 
 [`notebooks/reproduce_paper.ipynb`](../notebooks/reproduce_paper.ipynb) runs the same steps in Colab through
-[`notebooks/runner.py`](../notebooks/runner.py). The data takes the path Hugging Face → Google Drive → Colab: the runner
+[`reproduce.py`](reproduce.py), the runner in this folder. The data takes the path Hugging Face → Google Drive → Colab: the runner
 copies the release from its Drive copy to the Colab machine, checks every file against the release's `SHA256SUMS`,
 and downloads from Hugging Face only the files that Drive lacks or that fail the check, writing them back to Drive. It
 then runs `run_all.py` and `pytest` here and saves `out/`, the logs and a `summary.json` to a dated folder in Drive. Use
 a High-RAM runtime: the refusal scan (Tables 3, 8 and 9) runs out of memory on a standard one. The runner also works
-from a shell (`python notebooks/runner.py --help`); [`notebooks/README.md`](../notebooks/README.md) has the details.
+from a shell (`python paper/reproduce.py --help`); [`notebooks/README.md`](../notebooks/README.md) has the details.
 
 ## Figures and tables
 

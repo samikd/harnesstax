@@ -13,9 +13,9 @@ The path is Hugging Face -> (Google Drive) -> this machine -> results folder:
 
 `reproduce` does all three. From a shell:
 
-    python notebooks/runner.py --data /tmp/harnesstax-data --results ./repro-results               # everything
-    python notebooks/runner.py --preset refusals --data ... --mirror /path/to/drive/copy --results ...
-    python notebooks/runner.py --only "table 2" --tests "tests/test_harness_comparison.py -k table2" --data paper/data --skip-data
+    python paper/reproduce.py --data /tmp/harnesstax-data --results ./repro-results               # everything
+    python paper/reproduce.py --preset refusals --data ... --mirror /path/to/drive/copy --results ...
+    python paper/reproduce.py --only "table 2" --tests "tests/test_harness_comparison.py -k table2" --data paper/data --skip-data
 
 Standard library only, except `huggingface_hub` (imported when a file has to come from Hugging Face) and what
 `paper/requirements.txt` installs for the paper's own code.

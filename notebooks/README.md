@@ -5,8 +5,11 @@
 | File | What it is |
 |---|---|
 | [`reproduce_paper.ipynb`](reproduce_paper.ipynb) | The Colab notebook: settings, then four cells that call the runner |
-| [`runner.py`](runner.py) | The runner: stages the data, runs [`paper/`](../paper), saves the results. Also a command-line tool |
-| [`test_runner.py`](test_runner.py) | Its tests, with no network or data: `python -m pytest notebooks` |
+| [`../paper/reproduce.py`](../paper/reproduce.py) | The runner, a script beside `run_all.py`: stages the data, runs [`paper/`](../paper), saves the results |
+| [`../paper/test_reproduce.py`](../paper/test_reproduce.py) | Its tests, with no network or data: `python -m pytest paper/test_reproduce.py` |
+
+The notebook holds only Colab's part (settings, Drive, cloning `REF`); everything else is in the script, so a run
+in Colab and a run from a shell do the same thing.
 
 ## The path: Hugging Face → Google Drive → Colab → Google Drive
 
@@ -52,17 +55,17 @@ failures that [`paper/README.md`](../paper/README.md#what-is-not-reproduced) doc
 
 ## The runner outside Colab
 
-`runner.py` needs only Python and, for the paper's code, `paper/requirements.txt`:
+`paper/reproduce.py` needs only Python and, for the paper's code, `paper/requirements.txt`:
 
 ```bash
 pip install -r paper/requirements.txt
-python notebooks/runner.py --data ~/harnesstax-data                      # everything, data from Hugging Face
-python notebooks/runner.py --data ~/harnesstax-data --mirror /mnt/drive/melissapan__harnesstax --results ./results
-python notebooks/runner.py --data paper/data --skip-data --only "table 2" \
+python paper/reproduce.py --data ~/harnesstax-data                      # everything, data from Hugging Face
+python paper/reproduce.py --data ~/harnesstax-data --mirror /mnt/drive/melissapan__harnesstax --results ./results
+python paper/reproduce.py --data paper/data --skip-data --only "table 2" \
     --tests "tests/test_harness_comparison.py -k examples_table"         # one table against data already here
 ```
 
 `--preset`, `--only` and `--tests` choose what runs (`--only` and `--tests` are quoted lists of `run_all.py` and
 `pytest` arguments). `--skip-data` uses `--data` as it is. The exit status is nonzero if `run_all.py` or `pytest`
-failed. In Python, `runner.reproduce(...)` does all of it, and `stage_data`, `run_paper`, `summarize` and `save` are the
+failed. In Python, `reproduce.reproduce(...)` does all of it, and `stage_data`, `run_paper`, `summarize` and `save` are the
 separate steps.
