@@ -71,6 +71,7 @@ For more details:
 - [Full guide](docs/guide.md)
 - [Cost-splitting method](docs/method.md)
 - [Reproducing the paper](paper/README.md)
+- [Reproducing the paper in Colab](notebooks/README.md): Hugging Face → Google Drive → Colab → Google Drive
 
 ## Contributing
 
